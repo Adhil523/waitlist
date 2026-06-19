@@ -158,15 +158,7 @@ export default function Hero() {
             </motion.div>
 
             <FloatingChip
-              className="-left-6 top-16 sm:-left-12"
-              delay={0.9}
-              icon={<UsersIcon className="h-4 w-4 text-violet" />}
-              title="Sarah · party of 2"
-              sub="just joined the line"
-              float={9}
-            />
-            <FloatingChip
-              className="-right-4 top-2 sm:-right-10"
+              className="-left-4 top-4 sm:-left-10"
               delay={1.15}
               icon={<ClockIcon className="h-4 w-4 text-ember" />}
               title="~12 min"
@@ -174,7 +166,7 @@ export default function Hero() {
               float={7}
             />
             <FloatingChip
-              className="-right-2 bottom-12 sm:-right-12"
+              className="-right-2 bottom-20 sm:-right-12"
               delay={1.4}
               icon={<BellIcon className="h-4 w-4 text-mint" />}
               title="Table ready"

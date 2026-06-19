@@ -34,7 +34,6 @@ export default function Features() {
   return (
     <section id="features" className="relative mx-auto max-w-6xl px-6 py-28">
       <div className="mb-16 max-w-2xl">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-ember">/ What’s inside</p>
         <h2 className="mt-4 font-display text-4xl font-bold leading-[1.02] sm:text-5xl">
           <MaskText
             lines={[

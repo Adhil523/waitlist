@@ -69,7 +69,6 @@ export default function HowItWorks() {
       <div className="grid items-center gap-16 lg:grid-cols-2">
         {/* Narrative */}
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-ember">/ How it works</p>
           <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
             Three steps between <span className="text-gradient">hungry</span> and seated.
           </h2>

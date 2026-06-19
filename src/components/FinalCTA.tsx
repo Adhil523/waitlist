@@ -43,9 +43,6 @@ export default function FinalCTA() {
             <div className="grain absolute inset-0 opacity-60" />
           </div>
 
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-cloud/70">
-            / Early access
-          </p>
           <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-bold sm:text-5xl">
             Give your guests their evening back.
           </h2>

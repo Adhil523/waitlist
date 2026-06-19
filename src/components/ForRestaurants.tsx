@@ -54,9 +54,6 @@ export default function ForRestaurants() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-mint">
-              / For restaurants
-            </p>
             <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
               Fewer walk-aways.{' '}
               <span className="text-gradient">Calmer doors.</span> Proof at last.

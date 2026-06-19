@@ -25,9 +25,6 @@ export default function Problem() {
   return (
     <section className="relative mx-auto max-w-6xl px-6 py-24">
       <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-coral">
-          / The door today
-        </p>
         <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
           Running a waitlist over chat is a{' '}
           <span className="text-gradient">second job</span>.
