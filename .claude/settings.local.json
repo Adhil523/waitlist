@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(command -v nvm)",
+      "Read(//Users/adhilrumais/.nvm/versions/node/**)",
+      "Bash(command -v fnm)",
+      "Bash(command -v volta)",
+      "Bash(command -v n)"
+    ]
+  }
+}
