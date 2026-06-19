@@ -1,0 +1,36 @@
+---
+/**
+ * Ambient Aurora UI background (pure CSS, zero JS).
+ * Flowing mesh-gradient blobs on the warm-dark base.
+ * `variant` shifts the palette emphasis per section.
+ */
+interface Props {
+  variant?: 'warm' | 'cool' | 'mixed';
+  class?: string;
+}
+const { variant = 'mixed', class: className = '' } = Astro.props;
+
+const blobs = {
+  warm: ['var(--color-ember)', 'var(--color-coral)', 'var(--color-magenta)'],
+  cool: ['var(--color-violet)', 'var(--color-mint)', 'var(--color-coral)'],
+  mixed: ['var(--color-ember)', 'var(--color-violet)', 'var(--color-magenta)'],
+}[variant];
+---
+
+<div class={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
+  <div
+    class="absolute -left-[10%] top-[-20%] h-[55vw] w-[55vw] rounded-full blur-[90px] opacity-50 animate-[aurora_20s_ease-in-out_infinite] mix-blend-screen"
+    style={`background: radial-gradient(circle at 30% 30%, ${blobs[0]}, transparent 62%);`}
+  >
+  </div>
+  <div
+    class="absolute right-[-12%] top-[6%] h-[48vw] w-[48vw] rounded-full blur-[100px] opacity-45 animate-[aurora_30s_ease-in-out_infinite] mix-blend-screen"
+    style={`background: radial-gradient(circle at 60% 40%, ${blobs[1]}, transparent 60%);`}
+  >
+  </div>
+  <div
+    class="absolute bottom-[-25%] left-[25%] h-[50vw] w-[50vw] rounded-full blur-[110px] opacity-40 animate-[aurora_24s_ease-in-out_infinite] mix-blend-screen"
+    style={`background: radial-gradient(circle at 50% 50%, ${blobs[2]}, transparent 64%);`}
+  >
+  </div>
+</div>

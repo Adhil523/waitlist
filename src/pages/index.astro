@@ -1,11 +1,60 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import AuroraBg from '../components/AuroraBg.astro';
+import Marquee from '../components/Marquee.tsx';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.tsx';
+import Hero from '../components/Hero.tsx';
+import { ScrollProgress } from '../lib/interactions.tsx';
+import Problem from '../components/Problem.tsx';
+import HowItWorks from '../components/HowItWorks.tsx';
+import Features from '../components/Features.tsx';
+import ForRestaurants from '../components/ForRestaurants.tsx';
+import FinalCTA from '../components/FinalCTA.tsx';
 ---
 
 <Layout>
-	<Welcome />
+  <!-- Skip link for keyboard users -->
+  <a
+    href="#how"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-lg focus:bg-cloud focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+  >
+    Skip to content
+  </a>
+
+  <ScrollProgress client:load />
+  <Nav client:load />
+
+  <main class="relative">
+    <!-- Hero: above the fold, eager hydration (aurora is reactive, inside Hero) -->
+    <Hero client:load />
+
+
+    <Marquee client:visible />
+
+    <!-- Problem / contrast -->
+    <div class="relative">
+      <Problem client:visible />
+    </div>
+
+    <!-- How it works: pinned horizontal scrollytelling -->
+    <HowItWorks client:visible />
+
+
+    <!-- Features bento -->
+    <div class="relative">
+      <Features client:visible />
+    </div>
+
+    <!-- For restaurants -->
+    <div class="relative">
+      <AuroraBg variant="cool" class="opacity-45" />
+      <ForRestaurants client:visible />
+    </div>
+
+    <!-- Final CTA -->
+    <FinalCTA client:visible />
+  </main>
+
+  <Footer />
 </Layout>
