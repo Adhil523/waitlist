@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 /*
   Perch — design system
@@ -28,6 +29,14 @@
   --color-violet: #8a6bff;
   --color-mint: #38e0b0;    /* "ready" success accent */
 
+  /* shadcn/ui semantic tokens — mapped onto the Perch palette so dropped-in
+     shadcn components (e.g. /components/ui) render on-brand without edits. */
+  --color-background: var(--color-ink);
+  --color-foreground: var(--color-cloud);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-fog);
+  --color-border: var(--color-line);
+
   /* Fonts */
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -40,6 +49,8 @@
   --animate-aurora-slow: aurora 30s ease-in-out infinite;
   --animate-shimmer: shimmer 2.4s linear infinite;
   --animate-pulse-ring: pulse-ring 2.6s ease-out infinite;
+  --animate-flip: flip-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-scan: scan 3.4s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -62,6 +73,16 @@
 @keyframes pulse-ring {
   0% { transform: scale(0.7); opacity: 0.7; }
   80%, 100% { transform: scale(2.1); opacity: 0; }
+}
+/* Split-flap board flip for arriving numbers / labels. */
+@keyframes flip-in {
+  0% { transform: rotateX(-90deg); opacity: 0; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+/* A light sweeping down a panel — the "system is live" tell. */
+@keyframes scan {
+  0%, 100% { transform: translateY(-120%); opacity: 0; }
+  50% { transform: translateY(120%); opacity: 1; }
 }
 
 @layer base {
@@ -117,6 +138,11 @@
 }
 
 @layer utilities {
+  /* Debug border — drop `d` on any element to outline its box. Dev only. */
+  .d {
+    outline: 1px solid #ff00ff !important;
+  }
+
   /* Signature warm gradient text */
   .text-gradient {
     background-image: linear-gradient(
@@ -147,6 +173,61 @@
     animation: var(--animate-shimmer);
   }
 
+  /* ---- "The pass" surface language -------------------------------------- */
+  /* Solid panel: the default surface now. Hairline border + faint top light.
+     Replaces glass-everywhere; glass is reserved for floating/overlay UI. */
+  .panel {
+    background:
+      linear-gradient(180deg, color-mix(in oklab, #ffffff 3%, transparent), transparent 30%),
+      var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, #ffffff 8%, transparent),
+      0 30px 70px -40px rgba(0, 0, 0, 0.9);
+  }
+  .panel-2 {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-line);
+  }
+
+  /* Hairline rule with a fade — editorial structure, not a hard line. */
+  .rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-cloud) 16%, transparent) 18%,
+      color-mix(in oklab, var(--color-cloud) 16%, transparent) 82%,
+      transparent
+    );
+  }
+
+  /* Board numerals: tabular mono, the departures-board / ticket feel. */
+  .board {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.01em;
+  }
+
+  /* Section index marker — a deliberate running ledger, not a per-section eyebrow. */
+  .index-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--color-haze);
+  }
+
+  /* A perforated ticket edge (top + bottom notches), restaurant stub motif. */
+  .ticket-edge {
+    -webkit-mask:
+      radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+
   /* Frosted glass surface (kept opaque enough for contrast) */
   .glass {
     background: color-mix(in oklab, var(--color-surface) 72%, transparent);
@@ -169,6 +250,19 @@
       transparent 0
     );
     background-size: 4px 4px;
+  }
+
+  /* Filmic fractal-noise grain — gives the flat dark surface a photographic tooth. */
+  .film-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  /* Radial vignette: depth at the edges so the canvas reads as lit, not painted. */
+  .vignette {
+    background:
+      radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--color-ember) 6%, transparent), transparent 55%),
+      radial-gradient(100% 100% at 50% 50%, transparent 58%, color-mix(in oklab, #000 55%, transparent) 100%);
   }
 
   /* Fine grid backdrop */

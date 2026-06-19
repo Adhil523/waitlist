@@ -75,19 +75,6 @@ export default function Hero() {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.06fr_0.94fr]">
         {/* Copy */}
         <motion.div style={{ y: copyY, opacity: fade }} className="relative z-10">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-fog backdrop-blur-sm"
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-mint" />
-            </span>
-            Restaurant waitlists, reinvented
-          </motion.span>
-
           <h1 className="mt-6 font-display text-[clamp(3rem,8vw,5.6rem)] font-extrabold leading-[0.92] tracking-tight">
             <MaskText
               delay={0.15}
